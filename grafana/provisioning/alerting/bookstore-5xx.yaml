@@ -1,0 +1,55 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: bookstore-5xx
+    folder: Online Bookstore
+    interval: 1m
+    rules:
+      - uid: bookstore-5xx-rate
+        title: Bookstore HTTP 5xx rate above 5 percent
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model:
+              datasource: {type: prometheus, uid: prometheus}
+              editorMode: code
+              expr: "(sum(rate(http_requests_total{status_code=~\"5..\"}[5m])) / clamp_min(sum(rate(http_requests_total[5m])), 0.001)) * 100"
+              instant: false
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            relativeTimeRange: {from: 0, to: 0}
+            model:
+              datasource: {type: __expr__, uid: __expr__}
+              expression: A
+              reducer: last
+              refId: B
+              type: reduce
+              settings: {mode: dropNN}
+          - refId: C
+            datasourceUid: __expr__
+            relativeTimeRange: {from: 0, to: 0}
+            model:
+              datasource: {type: __expr__, uid: __expr__}
+              expression: B
+              refId: C
+              type: threshold
+              conditions:
+                - evaluator: {type: gt, params: [5]}
+                  operator: {type: and}
+                  query: {params: [C]}
+                  reducer: {type: last, params: []}
+                  type: query
+        for: 2m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: More than 5% of bookstore requests returned HTTP 5xx for two minutes.
+          description: The five minute error percentage is above 5%; traffic below zero is protected by clamping the denominator.
+        labels:
+          severity: warning
+          service: bookstore

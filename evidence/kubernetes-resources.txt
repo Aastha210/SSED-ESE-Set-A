@@ -1,0 +1,31 @@
+$ kubectl get pods,svc,pvc -n bookstore -o wide
+NAME                                      READY   STATUS    RESTARTS   AGE    IP            NODE       NOMINATED NODE   READINESS GATES
+pod/backend-6d47545c84-9zb9p              1/1     Running   0          13m    10.244.0.13   minikube   <none>           <none>
+pod/frontend-94bb77db8-mqfv9              1/1     Running   0          20m    10.244.0.5    minikube   <none>           <none>
+pod/grafana-6bffd67496-86fkg              1/1     Running   0          13m    10.244.0.10   minikube   <none>           <none>
+pod/kube-state-metrics-587f47644f-kcqrr   1/1     Running   0          12m    10.244.0.15   minikube   <none>           <none>
+pod/postgres-f79c97dd8-4l7bm              1/1     Running   0          20m    10.244.0.3    minikube   <none>           <none>
+pod/prometheus-655cfdbb8c-ljt7z           1/1     Running   0          8m6s   10.244.0.18   minikube   <none>           <none>
+
+NAME                         TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/backend              ClusterIP   10.100.144.228   <none>        3000/TCP         20m   app=backend
+service/frontend             NodePort    10.105.157.151   <none>        80:30080/TCP     20m   app=frontend
+service/grafana              NodePort    10.97.202.67     <none>        3000:30030/TCP   20m   app=grafana
+service/kube-state-metrics   ClusterIP   10.96.249.163    <none>        8080/TCP         20m   app=kube-state-metrics
+service/postgres             ClusterIP   10.109.217.109   <none>        5432/TCP         20m   app=postgres
+service/prometheus           ClusterIP   10.111.36.60     <none>        9090/TCP         20m   app=prometheus
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/postgres-data   Bound    pvc-2d238abc-7a7e-4276-9bd9-55dbb27095d0   2Gi        RWO            standard       <unset>                 20m   Filesystem
+
+$ kubectl get deployments,hpa -n bookstore
+NAME                                 READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend              1/1     1            1           20m
+deployment.apps/frontend             1/1     1            1           20m
+deployment.apps/grafana              1/1     1            1           20m
+deployment.apps/kube-state-metrics   1/1     1            1           20m
+deployment.apps/postgres             1/1     1            1           20m
+deployment.apps/prometheus           1/1     1            1           20m
+
+NAME                                          REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/backend   Deployment/backend   cpu: 9%/70%   1         3         1          20m

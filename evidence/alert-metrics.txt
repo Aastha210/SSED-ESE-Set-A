@@ -1,0 +1,50 @@
+Current scrape targets:
+bookstore-backend 10.244.0.13:3000 up
+kube-state-metrics kube-state-metrics:8080 up
+kubelet-cadvisor minikube up
+prometheus localhost:9090 up
+
+HTTP requests by status code:
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {
+                    "status_code": "200"
+                },
+                "value": [
+                    1797570435.776,
+                    "149"
+                ]
+            },
+            {
+                "metric": {
+                    "status_code": "500"
+                },
+                "value": [
+                    1797570435.776,
+                    "60"
+                ]
+            }
+        ]
+    }
+}
+
+HTTP 5xx error percentage:
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {},
+                "value": [
+                    1797570435.908,
+                    "0"
+                ]
+            }
+        ]
+    }
+}

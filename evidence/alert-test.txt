@@ -1,0 +1,4 @@
+Controlled 5xx probe: invalid PostgreSQL numeric price values (expected HTTP 500, no rows inserted)
+     60 500
+Second controlled 5xx probe (new metric delta after prior scrapes):
+     60 500

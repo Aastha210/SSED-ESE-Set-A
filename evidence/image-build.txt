@@ -1,0 +1,9 @@
+Local image tags:
+bookstore-frontend:local
+bookstore-backend:local
+Docker Hub username (blank means no active login):
+
+Docker Hub push attempt:
+- Tags: aastha210/bookstore-backend:1.0, aastha210/bookstore-frontend:1.0
+- Result: rejected by Docker Hub with insufficient_scope: authorization failed.
+- The local :local tags were built and loaded in Minikube successfully.

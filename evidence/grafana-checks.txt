@@ -1,0 +1,23 @@
+Dashboard API:
+Online Bookstore Monitoring
+HTTP request rate | timeseries
+HTTP requests by status code | timeseries
+Backend CPU usage | timeseries
+Backend Pod readiness | stat
+Provisioned alert rule:
+{
+  "uid": "bookstore-5xx-rate",
+  "title": "Bookstore HTTP 5xx rate above 5 percent",
+  "condition": "C",
+  "for": "2m",
+  "noDataState": "OK",
+  "ruleGroup": "bookstore-5xx"
+}
+Alertmanager active alert:
+{
+  "alertname": "Bookstore HTTP 5xx rate above 5 percent",
+  "state": "active",
+  "startsAt": "2026-12-18T05:11:10.000Z",
+  "summary": "More than 5% of bookstore requests returned HTTP 5xx for two minutes.",
+  "value": "[ var='B' labels={} value=36.585365853658544 ], [ var='C' labels={} value=1 ]"
+}

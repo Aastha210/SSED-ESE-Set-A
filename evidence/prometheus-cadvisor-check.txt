@@ -1,0 +1,22 @@
+Current Prometheus active targets:
+bookstore-backend 10.244.0.13:3000 up 
+kube-state-metrics kube-state-metrics:8080 up 
+kubelet-cadvisor minikube up 
+prometheus localhost:9090 up 
+
+Container CPU query:
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {},
+                "value": [
+                    1797570344.708,
+                    "0.004119366018393267"
+                ]
+            }
+        ]
+    }
+}

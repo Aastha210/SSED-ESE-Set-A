@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bookstore-config
+  namespace: bookstore
+data:
+  DB_HOST: postgres
+  DB_NAME: bookstore
+  DB_PORT: "5432"
+  PORT: "3000"

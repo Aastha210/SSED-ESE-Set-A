@@ -1,0 +1,63 @@
+5xx rate after subsequent scrapes:
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {},
+                "value": [
+                    1797570497.088,
+                    "0"
+                ]
+            }
+        ]
+    }
+}
+
+Grafana alertmanager active alerts:
+[]
+Grafana Alertmanager active alerts after controlled 5xx test:
+[
+    {
+        "annotations": {
+            "__orgId__": "1",
+            "__value_string__": "[ var='B' labels={} value=36.585365853658544 ], [ var='C' labels={} value=1 ]",
+            "__values__": "{\"B\":36.585365853658544,\"C\":1}",
+            "description": "The five minute error percentage is above 5%; traffic below zero is protected by clamping the denominator.",
+            "summary": "More than 5% of bookstore requests returned HTTP 5xx for two minutes."
+        },
+        "endsAt": "2026-12-18T05:16:10.000Z",
+        "fingerprint": "1d810f4abfa28ab3",
+        "receivers": [
+            {
+                "name": "grafana-default-email"
+            }
+        ],
+        "startsAt": "2026-12-18T05:11:10.000Z",
+        "status": {
+            "inhibitedBy": [],
+            "silencedBy": [],
+            "state": "active"
+        },
+        "updatedAt": "2026-12-18T05:12:10.025Z",
+        "generatorURL": "http://localhost:3000/alerting/grafana/bookstore-5xx-rate/view",
+        "labels": {
+            "__alert_rule_uid__": "bookstore-5xx-rate",
+            "alertname": "Bookstore HTTP 5xx rate above 5 percent",
+            "grafana_folder": "Online Bookstore",
+            "service": "bookstore",
+            "severity": "warning"
+        }
+    }
+]
+
+Provisioned rule:
+{
+  "uid": "bookstore-5xx-rate",
+  "title": "Bookstore HTTP 5xx rate above 5 percent",
+  "condition": "C",
+  "for": "2m",
+  "noDataState": "OK",
+  "ruleGroup": "bookstore-5xx"
+}

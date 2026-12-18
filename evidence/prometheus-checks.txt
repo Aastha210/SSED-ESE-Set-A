@@ -1,0 +1,66 @@
+Prometheus targets:
+bookstore-backend 10.244.0.13:3000 up 
+kube-state-metrics kube-state-metrics:8080 up 
+kubelet-cadvisor minikube up 
+prometheus localhost:9090 up 
+Query: sum(rate(http_requests_total[5m]))
+[
+  {
+    "metric": {},
+    "value": [
+      1797570793.13,
+      "0.5790164440670116"
+    ]
+  }
+]
+Query: sum by (status_code) (http_requests_total)
+[
+  {
+    "metric": {
+      "status_code": "200"
+    },
+    "value": [
+      1797570793.163,
+      "281"
+    ]
+  },
+  {
+    "metric": {
+      "status_code": "500"
+    },
+    "value": [
+      1797570793.163,
+      "120"
+    ]
+  }
+]
+Query: sum(rate(container_cpu_usage_seconds_total{namespace="bookstore",container!="",container!="POD"}[5m]))
+[
+  {
+    "metric": {},
+    "value": [
+      1797570793.198,
+      "0.030668595540862258"
+    ]
+  }
+]
+Query: sum(kube_pod_status_ready{namespace="bookstore",pod=~"backend-.*",condition="true"})
+[
+  {
+    "metric": {},
+    "value": [
+      1797570793.24,
+      "1"
+    ]
+  }
+]
+5xx percentage:
+[
+  {
+    "metric": {},
+    "value": [
+      1797570793.273,
+      "36.36363636363637"
+    ]
+  }
+]
